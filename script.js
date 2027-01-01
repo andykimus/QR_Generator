@@ -42,7 +42,7 @@ const I18N = {
     downloadPngBtn: 'PNG로 다운로드',
     downloadSvgBtn: 'SVG로 다운로드',
     footer_ai: '본 서비스는 인공지능으로 제작되었습니다. 일부 기능이 정상적으로 동작하지 않을 수 있습니다.',
-    footer_privacy: '본 서비스는 외부 서버 없이 사용자의 클라이언트에서 동작하도록 설계되었으며, 개인정보 및 쿠키를 활용하지 않습니다.',
+    footer_privacy: '본 서비스는 외부 서버 없이 사용자의 클라이언트에서 동작하도록 설계되었으며, 입력한 내용은 전송되지 않습니다. 개인정보는 수집하지 않으며, 이용 횟수 확인을 위한 익명 통계만 집계합니다(Google Analytics, 쿠키 사용).',
     footer_contactLabel: '피드백/기타 문의:',
   },
   en: {
@@ -71,7 +71,7 @@ const I18N = {
     downloadPngBtn: 'Download PNG',
     downloadSvgBtn: 'Download SVG',
     footer_ai: 'This service was built with AI assistance. Some features may not work exactly as expected.',
-    footer_privacy: 'This service runs entirely on your device with no external server, and does not collect any personal data or use cookies.',
+    footer_privacy: 'This tool runs entirely on your device, and what you enter never leaves it. We don\'t collect personal information, just anonymous usage stats through Google Analytics, which uses cookies.',
     footer_contactLabel: 'Feedback / inquiries:',
   },
 };
@@ -196,7 +196,11 @@ eccGroup.addEventListener('click', (e) => {
 
 // ---------- content input (debounced) ----------
 let debounceTimer = null;
+// Counted once the user stops typing, so one QR code is not counted per keystroke.
+let createTimer;
 contentInput.addEventListener('input', () => {
+  clearTimeout(createTimer);
+  createTimer = setTimeout(() => { if (state.qr) track('qr_create'); }, 1500);
   clearTimeout(debounceTimer);
   debounceTimer = setTimeout(() => {
     state.content = contentInput.value.trim();
@@ -277,6 +281,12 @@ function buildSvgString() {
     `<g fill="${state.fg}">${rects}</g></svg>`;
 }
 
+// ---------- usage statistics ----------
+// Counts actions only. Never pass what the user typed, file names or images.
+function track(eventName, params) {
+  if (typeof gtag === 'function') gtag('event', eventName, params || {});
+}
+
 // ---------- download ----------
 function timestamp() {
   const d = new Date();
@@ -298,12 +308,14 @@ function downloadBlob(blob, filename) {
 downloadPngBtn.addEventListener('click', () => {
   if (!state.qr) return;
   qrCanvas.toBlob((blob) => downloadBlob(blob, `AK_QRCode_${timestamp()}.png`), 'image/png');
+  track('qr_download', { format: 'png' });
 });
 
 downloadSvgBtn.addEventListener('click', () => {
   if (!state.qr) return;
   const blob = new Blob([buildSvgString()], { type: 'image/svg+xml' });
   downloadBlob(blob, `AK_QRCode_${timestamp()}.svg`);
+  track('qr_download', { format: 'svg' });
 });
 
 // ---------- init ----------

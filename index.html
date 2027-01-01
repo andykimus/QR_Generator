@@ -2,6 +2,22 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
+<!-- Anonymous usage statistics only: advertising features stay off. -->
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted'});
+gtag('set', {allow_google_signals: false, allow_ad_personalization_signals: false});
+// Keep the tag from picking up email addresses shown or typed on the page.
+dataLayer.push({'gtm.blocklist': ['ogt_1p_data_v2']});
+</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KGZS6LFM');</script>
+<!-- End Google Tag Manager -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title data-i18n="pageTitle">다이렉트 QR코드 생성기</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔳</text></svg>">
@@ -89,7 +105,7 @@
 <footer class="page-footer">
   <div class="legal-group">
     <p class="legal" data-i18n="footer_ai">본 서비스는 인공지능으로 제작되었습니다. 일부 기능이 정상적으로 동작하지 않을 수 있습니다.</p>
-    <p class="legal" data-i18n="footer_privacy">본 서비스는 외부 서버 없이 사용자의 클라이언트에서 동작하도록 설계되었으며, 개인정보 및 쿠키를 활용하지 않습니다.</p>
+    <p class="legal" data-i18n="footer_privacy">본 서비스는 외부 서버 없이 사용자의 클라이언트에서 동작하도록 설계되었으며, 입력한 내용은 전송되지 않습니다. 개인정보는 수집하지 않으며, 이용 횟수 확인을 위한 익명 통계만 집계합니다(Google Analytics, 쿠키 사용).</p>
   </div>
   <div class="meta-group">
     <p class="contact"><span data-i18n="footer_contactLabel">피드백/기타 문의:</span> <a id="contactEmailLink" href="#" rel="nofollow noopener"></a></p>
